@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-024432-8F47-CoherenceSpectrumTensorHasNontrivialMajorizationLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "645f917813f726ed7b7a1b45cff523d63439881cb850a9e63e7854c49d1abd7d",
+      "source": {
+        "revision": "96a5530bcae762adc8c0624480a1892110e1a705",
+        "path": "README.md",
+        "sha256": "9fb16c0a3c5756fc627f9e8bccb86cfa44609720b5bdd10a234cecd68d71fb15",
+        "authors": [
+          "Yanet Alvarez",
+          "Marcelo Losada",
+          "Mariela Portesi",
+          "Gustavo M Bosyk"
+        ],
+        "locator": "Journal p. 5, Section 3.2, question following Eq. (15), answered by Proposition 3 and Eqs. (16)–(17).",
+        "prior_credit": "Yanet Alvarez, Marcelo Losada, Mariela Portesi and Gustavo M Bosyk proved the strict separation of the common infimum from the uniform bottom in Proposition 3 of the same journal article."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each fixed dimension $d\\ge2$, does there exist a decreasing probability vector $b$ of length $d^2$ such that for every density matrix $\\rho$ in that dimension,\n\n$$u_{d^2}\\prec b\\preceq \\bigl(\\nu(\\rho)\\otimes\\lambda(\\rho)\\bigr)^\\downarrow\\,?$$\n\nHere $u_{d^2}$ is uniform, with all entries $1/d^2$. The vector $b$ is common to all states in the fixed dimension.",
+          "title": "A nontrivial common majorization lower bound for the coherence–spectrum tensor product",
+          "value": "Formalizing the common bound captures all ordered prefix sums of the coherence–spectrum tensor product and expresses a trade-off that holds uniformly across states in each dimension."
+        },
+        "zh": {
+          "statement": "对每个固定维数 $d\\ge2$，是否存在一个含 $d^2$ 项的降序概率向量 $b$，使该维数中每个密度矩阵 $\\rho$ 都满足下式？\n\n$$u_{d^2}\\prec b\\preceq \\bigl(\\nu(\\rho)\\otimes\\lambda(\\rho)\\bigr)^\\downarrow$$\n\n$u_{d^2}$ 是各项均为 $1/d^2$ 的均匀向量。同一维数的所有状态共用同一个 $b$。",
+          "title": "相干向量与谱的张量积存在共同的非平凡优序下界",
+          "value": "形式化共同下界可把相干与混合度之间的制约写成对各维数全体状态及张量积全部降序前缀和均成立的关系。"
+        }
+      }
+    }
+  }
 }
