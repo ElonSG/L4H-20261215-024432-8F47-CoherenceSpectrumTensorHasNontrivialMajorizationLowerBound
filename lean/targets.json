@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "645f917813f726ed7b7a1b45cff523d63439881cb850a9e63e7854c49d1abd7d",
-      "source": {
-        "revision": "96a5530bcae762adc8c0624480a1892110e1a705",
-        "path": "README.md",
-        "sha256": "9fb16c0a3c5756fc627f9e8bccb86cfa44609720b5bdd10a234cecd68d71fb15",
-        "authors": [
-          "Yanet Alvarez",
-          "Marcelo Losada",
-          "Mariela Portesi",
-          "Gustavo M Bosyk"
-        ],
-        "locator": "Journal p. 5, Section 3.2, question following Eq. (15), answered by Proposition 3 and Eqs. (16)–(17).",
-        "prior_credit": "Yanet Alvarez, Marcelo Losada, Mariela Portesi and Gustavo M Bosyk proved the strict separation of the common infimum from the uniform bottom in Proposition 3 of the same journal article."
-      },
       "reading": {
         "en": {
           "statement": "For each fixed dimension $d\\ge2$, does there exist a decreasing probability vector $b$ of length $d^2$ such that for every density matrix $\\rho$ in that dimension,\n\n$$u_{d^2}\\prec b\\preceq \\bigl(\\nu(\\rho)\\otimes\\lambda(\\rho)\\bigr)^\\downarrow\\,?$$\n\nHere $u_{d^2}$ is uniform, with all entries $1/d^2$. The vector $b$ is common to all states in the fixed dimension.",
@@ -38,7 +23,46 @@
           "title": "相干向量与谱的张量积存在共同的非平凡优序下界",
           "value": "形式化共同下界可把相干与混合度之间的制约写成对各维数全体状态及张量积全部降序前缀和均成立的关系。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "d=2 时长度为四。d=1 的唯一概率向量为均匀向量，无法严格优序。零权重、谱的重根和零特征值均允许。最后一个前缀总质量为一，可以取等。",
+        "correspondence": {
+          "conclusion": "有一个只依赖固定维数的 d² 项降序概率向量 b。它严格优序于均匀向量，而每个状态的降序相干–谱张量积优序于 b。严格关系要求优序和向量不等，张量积一侧允许等号。",
+          "correspondence": "冻结 README 第 5–9、17–21 行给出原问、统一的见证及定义。Target 第 61–70 行先量化 d，再取 b，随后量化状态和满足最小上界谓词的 ν。该谓词刻画唯一的 ν，采用坐标基表示预先固定的参考基。Majorizes 的第一参数是前缀和较大的向量。",
+          "definitions": "第 2–3 页第 2.1 节定义降序概率向量格、优序、严格优序与均匀底元。式 (9)–(12) 定义固定基下的纯态模方向量、有限分解平均集合及其优序上确界。第 4 页第 2.3 节定义降序谱。式 (15)–(16) 枚举并排序所有 d² 个坐标乘积。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=2 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=3 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=4 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=5",
+          "hypotheses": "对每个自然数 d≥2 先固定一组正交归一基。ρ 在该基下任取复半正定迹一矩阵。相干向量的上界条件覆盖所有有限纯态分解，分解长度、秩及谱的重数均可变化。",
+          "reviewer": "site-review-bD7c8w1c5hAmETCd0Hho8iU4Kfb6lYQDotRJUYi2WyQ",
+          "scope": "审查范围为印刷第 5 页的存在性问题和同页所给的原始证明。二能级的最优向量见命题 4，三能级数值研究见第 3.4 节，式 (20) 是另一个已登记的首分量猜想。式 (21) 给出由该乘积界导出的维数显式见证。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=5 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=7 https://lean4human.org/api/v1/problems/L4H-20261210-123834-FBD0-AlvarezLosadaPortesiBosykCoherenceSpectrumProductBound",
+          "source_statement": "2023 年 5 月 10 日刊载的论文由 Yanet Alvarez、Marcelo Losada、Mariela Portesi 和 Gustavo M Bosyk 署名。印刷与 PDF 第 5 页第 3.2 节在式 (15) 后写道 “However, it is unclear whether a nontrivial lower bound exists.” 同页给出式 (16)、命题 3 和式 (17)，证明共同下确界严格优序于均匀底元。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=1 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=5"
+        },
+        "dependencies": "Target 导入 Mathlib，使用复矩阵半正定性、Hermitian 实谱、有限和、Tuple.sort、Fin 乘积等价与列表前缀。相干向量存在唯一性与论文的有限维优序格相应。",
+        "domains": "d 取所有至少为二的自然数。纯态坐标及矩阵元在复数域，权重、谱及概率向量在实数域。优序对长度相同的降序向量比较前缀，张量长度为 d*d。",
+        "evidence": {
+          "audit_sha256": "6c446b8060e53201be2571df41e0661f05a38fb822553f175ed01ff6ed99e988",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c148cd5ace3df29363ef56ed6b2333d5e567230937753b3b65b1e566469faa5c"
+        },
+        "nonvacuity": "每个 d≥2 可取最大混态 I_d/d，它有有限坐标基纯态分解，ν 为顶元、λ 为均匀向量。也可取一维基投影，此时两因子都为顶元。论文给出的优序下确界是共同见证。",
+        "preparer": "site-publication-96a5530bcae762adc8c0624480a1892110e1a705",
+        "reviewer": "site-review-bD7c8w1c5hAmETCd0Hho8iU4Kfb6lYQDotRJUYi2WyQ",
+        "source_sha256": "9fb16c0a3c5756fc627f9e8bccb86cfa44609720b5bdd10a234cecd68d71fb15",
+        "target_digest": "645f917813f726ed7b7a1b45cff523d63439881cb850a9e63e7854c49d1abd7d"
+      },
+      "source": {
+        "authors": [
+          "Yanet Alvarez",
+          "Marcelo Losada",
+          "Mariela Portesi",
+          "Gustavo M Bosyk"
+        ],
+        "locator": "Journal p. 5, Section 3.2, question following Eq. (15), answered by Proposition 3 and Eqs. (16)–(17).",
+        "path": "README.md",
+        "prior_credit": "Yanet Alvarez, Marcelo Losada, Mariela Portesi and Gustavo M Bosyk proved the strict separation of the common infimum from the uniform bottom in Proposition 3 of the same journal article.",
+        "revision": "96a5530bcae762adc8c0624480a1892110e1a705",
+        "sha256": "9fb16c0a3c5756fc627f9e8bccb86cfa44609720b5bdd10a234cecd68d71fb15"
+      },
+      "state": "ready",
+      "target_digest": "645f917813f726ed7b7a1b45cff523d63439881cb850a9e63e7854c49d1abd7d"
     }
   }
 }

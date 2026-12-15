@@ -1,0 +1,132 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each fixed dimension $d\\ge2$",
+      "id": "dimension",
+      "lean_fragment": "∀ (d : ℕ), 2 ≤ d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a decreasing probability vector $b$ of length $d^2$ such that for every density matrix $\\rho$ in that dimension,",
+      "id": "common-witness",
+      "lean_fragment": "∃ b : Fin (d * d) → ℝ,\n      AlvarezTensorBound.IsSortedProbability b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix an orthonormal reference basis in dimension $d$. A state $\\rho$ is a complex positive semidefinite matrix of trace one",
+      "id": "density",
+      "lean_fragment": "∀ (ρ : Matrix (Fin d) (Fin d) ℂ) (hρ : ρ.PosSemidef),\n        ρ.trace = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite pure-state decomposition $\\rho=\\sum_j p_j\\psi_j\\psi_j^\\dagger$ with $p_j\\ge 0$, $\\sum_j p_j=1$, and $\\|\\psi_j\\|=1$, sort each vector of squared basis amplitudes in decreasing order before taking its weighted average.",
+      "id": "ensemble",
+      "lean_fragment": "∃ m p ψ, AlvarezTensorBound.IsDecomposition ρ m p ψ ∧\n    u = fun i => ∑ j, p j *\n      AlvarezTensorBound.decreasingRearrangement (fun k => Complex.normSq (ψ j k)) i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coherence vector $\\nu(\\rho)$ is the least majorization upper bound of these averages among decreasing probability vectors.",
+      "id": "coherence",
+      "lean_fragment": "AlvarezTensorBound.IsMajorizationUpperBound ρ ν ∧\n    ∀ v : Fin d → ℝ, AlvarezTensorBound.IsMajorizationUpperBound ρ v →\n      AlvarezTensorBound.Majorizes v ν",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\lambda(\\rho)$ is its decreasingly ordered eigenvalue vector.",
+      "id": "spectrum",
+      "lean_fragment": "AlvarezTensorBound.decreasingRearrangement hρ.eigenvalues",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The tensor product contains all coordinate products $\\nu_i(\\rho)\\lambda_j(\\rho)$.",
+      "id": "tensor",
+      "lean_fragment": "let ij := (finProdFinEquiv : Fin d × Fin d ≃ Fin (d * d)).symm k\n    x ij.1 * y ij.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For decreasing probability vectors $x,y$ of the same length, $x\\preceq y$ means that each prefix sum of $x$ is at most the corresponding prefix sum of $y$.",
+      "id": "majorization",
+      "lean_fragment": "((List.ofFn y).take k).sum ≤ ((List.ofFn x).take k).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "u_{d^2}\\prec b",
+      "id": "strict-uniform",
+      "lean_fragment": "AlvarezTensorBound.Majorizes b (AlvarezTensorBound.uniform (d * d)) ∧\n      b ≠ AlvarezTensorBound.uniform (d * d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "b\\preceq \\bigl(\\nu(\\rho)\\otimes\\lambda(\\rho)\\bigr)^\\downarrow",
+      "id": "common-lower-bound",
+      "lean_fragment": "∀ ν : Fin d → ℝ, AlvarezTensorBound.IsCoherenceVector ρ ν →\n          AlvarezTensorBound.Majorizes\n            (AlvarezTensorBound.sortedTensor ν (AlvarezTensorBound.sortedSpectrum hρ.isHermitian)) b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-96a5530bcae762adc8c0624480a1892110e1a705",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses a single lower bound shared by every density matrix in each fixed dimension. It retains the ordered prefix inequalities for the full tensor product and the least upper bound definition of the coherence vector.",
+      "credit": "Yanet Alvarez, Marcelo Losada, Mariela Portesi and Gustavo M Bosyk posed the question and answered it in Proposition 3 of the same journal article. Trureturing later formalized a bound on the largest coordinate product. The accompanying dossier derives the paper's explicit witness from that bound.",
+      "motivation": "The paper studies how quantum coherence and mixedness constrain one another. The authors ask whether the ordered tensor product of their two probability vectors has a common lower bound that strictly majorizes the uniform vector.",
+      "statement": "For each fixed dimension $d\\ge2$, does there exist a decreasing probability vector $b$ of length $d^2$ such that for every density matrix $\\rho$ in that dimension,\n\n$$u_{d^2}\\prec b\\preceq \\bigl(\\nu(\\rho)\\otimes\\lambda(\\rho)\\bigr)^\\downarrow\\,?$$\n\nHere $u_{d^2}$ is uniform, with all entries $1/d^2$. The vector $b$ is common to all states in the fixed dimension.",
+      "title": "A nontrivial common majorization lower bound for the coherence–spectrum tensor product"
+    },
+    "zh": {
+      "contribution": "冻结命题要求每个固定维数中的所有密度矩阵共用同一个下界，并保留完整张量积的降序前缀不等式和相干向量的最小上界定义。",
+      "credit": "Yanet Alvarez、Marcelo Losada、Mariela Portesi 和 Gustavo M Bosyk 提出该问题，并在同一篇论文的命题三中作出肯定回答。Trureturing 后来形式化了首分量乘积下界，其档案从该下界推出论文的显式见证。",
+      "motivation": "论文研究量子相干与混合度如何相互制约。作者问这两个概率向量的降序张量积是否有一个严格优序于均匀向量的共同下界。",
+      "statement": "对每个固定维数 $d\\ge2$，是否存在一个含 $d^2$ 项的降序概率向量 $b$，使该维数中每个密度矩阵 $\\rho$ 都满足下式？\n\n$$u_{d^2}\\prec b\\preceq \\bigl(\\nu(\\rho)\\otimes\\lambda(\\rho)\\bigr)^\\downarrow$$\n\n$u_{d^2}$ 是各项均为 $1/d^2$ 的均匀向量。同一维数的所有状态共用同一个 $b$。",
+      "title": "相干向量与谱的张量积存在共同的非平凡优序下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-024432-8F47-CoherenceSpectrumTensorHasNontrivialMajorizationLowerBound",
+  "review_scope": {
+    "boundary_cases": "d=2 时长度为四。d=1 的唯一概率向量为均匀向量，无法严格优序。零权重、谱的重根和零特征值均允许。最后一个前缀总质量为一，可以取等。",
+    "correspondence": {
+      "conclusion": "有一个只依赖固定维数的 d² 项降序概率向量 b。它严格优序于均匀向量，而每个状态的降序相干–谱张量积优序于 b。严格关系要求优序和向量不等，张量积一侧允许等号。",
+      "correspondence": "冻结 README 第 5–9、17–21 行给出原问、统一的见证及定义。Target 第 61–70 行先量化 d，再取 b，随后量化状态和满足最小上界谓词的 ν。该谓词刻画唯一的 ν，采用坐标基表示预先固定的参考基。Majorizes 的第一参数是前缀和较大的向量。",
+      "definitions": "第 2–3 页第 2.1 节定义降序概率向量格、优序、严格优序与均匀底元。式 (9)–(12) 定义固定基下的纯态模方向量、有限分解平均集合及其优序上确界。第 4 页第 2.3 节定义降序谱。式 (15)–(16) 枚举并排序所有 d² 个坐标乘积。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=2 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=3 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=4 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=5",
+      "hypotheses": "对每个自然数 d≥2 先固定一组正交归一基。ρ 在该基下任取复半正定迹一矩阵。相干向量的上界条件覆盖所有有限纯态分解，分解长度、秩及谱的重数均可变化。",
+      "reviewer": "site-review-bD7c8w1c5hAmETCd0Hho8iU4Kfb6lYQDotRJUYi2WyQ",
+      "scope": "审查范围为印刷第 5 页的存在性问题和同页所给的原始证明。二能级的最优向量见命题 4，三能级数值研究见第 3.4 节，式 (20) 是另一个已登记的首分量猜想。式 (21) 给出由该乘积界导出的维数显式见证。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=5 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=7 https://lean4human.org/api/v1/problems/L4H-20261210-123834-FBD0-AlvarezLosadaPortesiBosykCoherenceSpectrumProductBound",
+      "source_statement": "2023 年 5 月 10 日刊载的论文由 Yanet Alvarez、Marcelo Losada、Mariela Portesi 和 Gustavo M Bosyk 署名。印刷与 PDF 第 5 页第 3.2 节在式 (15) 后写道 “However, it is unclear whether a nontrivial lower bound exists.” 同页给出式 (16)、命题 3 和式 (17)，证明共同下确界严格优序于均匀底元。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=1 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=5"
+    },
+    "dependencies": "Target 导入 Mathlib，使用复矩阵半正定性、Hermitian 实谱、有限和、Tuple.sort、Fin 乘积等价与列表前缀。相干向量存在唯一性与论文的有限维优序格相应。",
+    "domains": "d 取所有至少为二的自然数。纯态坐标及矩阵元在复数域，权重、谱及概率向量在实数域。优序对长度相同的降序向量比较前缀，张量长度为 d*d。",
+    "nonvacuity": "每个 d≥2 可取最大混态 I_d/d，它有有限坐标基纯态分解，ν 为顶元、λ 为均匀向量。也可取一维基投影，此时两因子都为顶元。论文给出的优序下确界是共同见证。",
+    "preparer": "site-publication-96a5530bcae762adc8c0624480a1892110e1a705",
+    "reviewer": "site-review-bD7c8w1c5hAmETCd0Hho8iU4Kfb6lYQDotRJUYi2WyQ",
+    "source_sha256": "9fb16c0a3c5756fc627f9e8bccb86cfa44609720b5bdd10a234cecd68d71fb15",
+    "target_digest": "645f917813f726ed7b7a1b45cff523d63439881cb850a9e63e7854c49d1abd7d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yanet Alvarez",
+      "Marcelo Losada",
+      "Mariela Portesi",
+      "Gustavo M Bosyk"
+    ],
+    "locator": "Journal p. 5, Section 3.2, question following Eq. (15), answered by Proposition 3 and Eqs. (16)–(17).",
+    "path": "README.md",
+    "prior_credit": "Yanet Alvarez, Marcelo Losada, Mariela Portesi and Gustavo M Bosyk proved the strict separation of the common infimum from the uniform bottom in Proposition 3 of the same journal article.",
+    "revision": "96a5530bcae762adc8c0624480a1892110e1a705",
+    "sha256": "9fb16c0a3c5756fc627f9e8bccb86cfa44609720b5bdd10a234cecd68d71fb15"
+  },
+  "source_digest": "9fb16c0a3c5756fc627f9e8bccb86cfa44609720b5bdd10a234cecd68d71fb15",
+  "sources": {
+    "README.md": {
+      "sha256": "9fb16c0a3c5756fc627f9e8bccb86cfa44609720b5bdd10a234cecd68d71fb15"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\nopen Matrix\n\nnoncomputable def AlvarezTensorBound.decreasingRearrangement {n : ℕ}\n    (x : Fin n → ℝ) : Fin n → ℝ :=\n  x ∘ Tuple.sort (α := ℝᵒᵈ) x\n\ndef AlvarezTensorBound.IsDecomposition {d : ℕ}\n    (ρ : Matrix (Fin d) (Fin d) ℂ) (m : ℕ)\n    (p : Fin m → ℝ) (ψ : Fin m → Fin d → ℂ) : Prop :=\n  (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n    (∀ j, ∑ i, Complex.normSq (ψ j i) = 1) ∧\n    ρ = ∑ j, (p j : ℂ) • Matrix.vecMulVec (ψ j) (star (ψ j))\n\ndef AlvarezTensorBound.coherenceSet {d : ℕ}\n    (ρ : Matrix (Fin d) (Fin d) ℂ) : Set (Fin d → ℝ) :=\n  {u | ∃ m p ψ, AlvarezTensorBound.IsDecomposition ρ m p ψ ∧\n    u = fun i => ∑ j, p j *\n      AlvarezTensorBound.decreasingRearrangement (fun k => Complex.normSq (ψ j k)) i}\n\ndef AlvarezTensorBound.IsSortedProbability {n : ℕ} (x : Fin n → ℝ) : Prop :=\n  Antitone x ∧ (∀ i, 0 ≤ x i) ∧ (∑ i, x i) = 1\n\n/-- The inputs are in decreasing order, and x majorizes y in the direction of Eq. (8). -/\ndef AlvarezTensorBound.Majorizes {n : ℕ} (x y : Fin n → ℝ) : Prop :=\n  (∀ k : ℕ, 1 ≤ k → k ≤ n →\n    ((List.ofFn y).take k).sum ≤ ((List.ofFn x).take k).sum) ∧\n  (List.ofFn x).sum = (List.ofFn y).sum\n\ndef AlvarezTensorBound.IsMajorizationUpperBound {d : ℕ}\n    (ρ : Matrix (Fin d) (Fin d) ℂ) (ν : Fin d → ℝ) : Prop :=\n  AlvarezTensorBound.IsSortedProbability ν ∧\n    ∀ u ∈ AlvarezTensorBound.coherenceSet ρ,\n      AlvarezTensorBound.Majorizes ν (AlvarezTensorBound.decreasingRearrangement u)\n\n/-- The least majorization upper bound in Eq. (12). -/\ndef AlvarezTensorBound.IsCoherenceVector {d : ℕ}\n    (ρ : Matrix (Fin d) (Fin d) ℂ) (ν : Fin d → ℝ) : Prop :=\n  AlvarezTensorBound.IsMajorizationUpperBound ρ ν ∧\n    ∀ v : Fin d → ℝ, AlvarezTensorBound.IsMajorizationUpperBound ρ v →\n      AlvarezTensorBound.Majorizes v ν\n\nnoncomputable def AlvarezTensorBound.sortedSpectrum {d : ℕ}\n    {ρ : Matrix (Fin d) (Fin d) ℂ} (hρ : ρ.IsHermitian) : Fin d → ℝ :=\n  AlvarezTensorBound.decreasingRearrangement hρ.eigenvalues\n\n/-- The products of all pairs of coordinates, decreasingly rearranged for majorization. -/\nnoncomputable def AlvarezTensorBound.sortedTensor {d : ℕ}\n    (x y : Fin d → ℝ) : Fin (d * d) → ℝ :=\n  AlvarezTensorBound.decreasingRearrangement fun k =>\n    let ij := (finProdFinEquiv : Fin d × Fin d ≃ Fin (d * d)).symm k\n    x ij.1 * y ij.2\n\nnoncomputable def AlvarezTensorBound.uniform (n : ℕ) : Fin n → ℝ :=\n  fun _ => 1 / (n : ℝ)\n\n/-- The existence question preceding Proposition 3 in Section 3.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 2 ≤ d →\n    ∃ b : Fin (d * d) → ℝ,\n      AlvarezTensorBound.IsSortedProbability b ∧\n      AlvarezTensorBound.Majorizes b (AlvarezTensorBound.uniform (d * d)) ∧\n      b ≠ AlvarezTensorBound.uniform (d * d) ∧\n      ∀ (ρ : Matrix (Fin d) (Fin d) ℂ) (hρ : ρ.PosSemidef),\n        ρ.trace = 1 →\n        ∀ ν : Fin d → ℝ, AlvarezTensorBound.IsCoherenceVector ρ ν →\n          AlvarezTensorBound.Majorizes\n            (AlvarezTensorBound.sortedTensor ν (AlvarezTensorBound.sortedSpectrum hρ.isHermitian)) b\n",
+    "state": "preparing",
+    "target_digest": "645f917813f726ed7b7a1b45cff523d63439881cb850a9e63e7854c49d1abd7d"
+  },
+  "target_id": "proposition"
+}
